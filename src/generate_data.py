@@ -199,3 +199,6 @@ def main(n: int = 1200, seed: int = 42) -> None:
 
 if __name__ == "__main__":
     main()
+# Ce script genere le jeu de donnees synthetique du lab.
+
+# Ce script genere le jeu de donnees synthetique du lab.

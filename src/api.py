@@ -1,3 +1,4 @@
+import uuid
 from __future__ import annotations
 
 
@@ -276,7 +277,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         "region": req.region.strip().upper(),
     }
 
-
+    request_id = (req.request_id or "").strip() or str(uuid.uuid4())
     X_df = pd.DataFrame([features])
 
 
@@ -293,7 +294,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
